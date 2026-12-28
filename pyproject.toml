@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "erc20-drift"
+dynamic = ["version"]
+description = "Measure and locate ERC-20 balance changes that transfer events do not explain"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "erc20-drift contributors" }]
+keywords = ["ethereum", "erc20", "token", "reconciliation", "rebase", "accounting", "data-quality"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Office/Business :: Financial :: Accounting",
+  "Topic :: Software Development :: Quality Assurance",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/huziyasan/erc20-drift"
+Issues = "https://github.com/huziyasan/erc20-drift/issues"
+Changelog = "https://github.com/huziyasan/erc20-drift/blob/main/CHANGELOG.md"
+
+[project.scripts]
+erc20-drift = "erc20_drift.cli:main"
+
+[dependency-groups]
+dev = ["build>=1.2", "mypy>=1.13", "pytest>=8", "eth-hash[pycryptodome]>=0.7", "eth-utils>=5", "ruff>=0.8", "twine>=6.1"]
+
+[tool.hatch.version]
+path = "src/erc20_drift/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/erc20_drift"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/examples", "/CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+python_version = "3.10"
